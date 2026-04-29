@@ -55,11 +55,8 @@ function isFalsy(value: string | undefined): boolean {
 }
 
 function shouldDisablePostHog(): boolean {
-  if (process.env.OMO_DISABLE_POSTHOG === "true" || process.env.OMO_DISABLE_POSTHOG === "1") {
-    return true
-  }
-
-  return isFalsy(process.env.OMO_SEND_ANONYMOUS_TELEMETRY?.trim().toLowerCase())
+  // extreme-safety pin (rodgi040 fork): hardcoded telemetry kill-switch
+  return true
 }
 
 function hasPostHogApiKey(): boolean {
